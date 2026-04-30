@@ -239,3 +239,17 @@ plt.close()
 print("Graph 14 done")
 
 print("\nAll graphs generated successfully!")
+corr, p_value = pearsonr(df['pollutant_min'], df['pollutant_avg'])
+
+print("\n--- Hypothesis Test (Pearson Correlation) ---")
+print("Correlation coefficient:", corr)
+print("P-value:", p_value)
+
+alpha = 0.05
+
+if p_value < alpha:
+    print("Reject Null Hypothesis (H0)")
+    print("=> Significant relationship exists")
+else:
+    print("Fail to Reject Null Hypothesis (H0)")
+    print("=> No significant relationship")
